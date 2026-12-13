@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2f6fde">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Китай 90/180">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>Китай: безвиз 30 / 90 за 180</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef3fb,#0d1220);--card:light-dark(#fff,#161d2e);--ink:light-dark(#111a2e,#eef2fa);--mute:light-dark(#6b7486,#97a1b6);--line:light-dark(#e7ecf4,#252e42);--blue:#2f6fde;--sky:light-dark(#e3ecfb,#1d2943);--org:#f0913a;--ok:#1f8a5b;--okbg:light-dark(#e4f5ec,#173328);--bad:#d33b30;--badbg:light-dark(#fde8e6,#3a1a18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+main{max-width:560px;margin:0 auto;padding:calc(20px + env(safe-area-inset-top)) 16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:14px;box-shadow:0 6px 20px rgba(47,111,222,.06)}
+h1{font-size:32px;font-weight:800;letter-spacing:-.02em;margin:0;line-height:1.1}
+h2{font-size:18px;font-weight:700;margin:0 0 12px}
+.lbl{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mute)}
+button,input{font:inherit;font-size:16px}
+input{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button{min-height:48px;border:0;border-radius:14px;background:var(--blue);color:#fff;font-weight:700;padding:0 18px;cursor:pointer}
+button.ghost{background:var(--sky);color:var(--blue)}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.badge{display:inline-flex;gap:6px;align-items:center;font-size:14px;font-weight:600;border-radius:10px;padding:3px 10px;background:var(--okbg);color:var(--ok)}
+.badge.bad{background:var(--badbg);color:var(--bad)}
+.rows div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.rows div:last-child{border:0;padding-bottom:0}.rows div:first-child{padding-top:0}
+.rows span{color:var(--mute)}.rows b{text-align:end;font-weight:600}
+.note{font-size:13px;color:var(--mute)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.head{display:flex;gap:12px;align-items:center;margin:8px 0 16px}
+.ring{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.ring svg{width:140px;height:140px}
+.ring .n{font-size:40px;font-weight:800;fill:var(--ink)}.ring .t{font-size:13px;fill:var(--mute)}
+.ring h3{margin:0 0 6px;font-size:18px;font-weight:700}
+.ring p{margin:8px 0 0;color:var(--mute);font-size:15px}
+</style>
+<section id="v-home">
+  <div class="head">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#de2910"/><path d="M14 11l1.8 5.4h5.6l-4.6 3.3 1.8 5.4-4.6-3.3-4.6 3.3 1.8-5.4-4.6-3.3h5.6z" fill="#ffde00"/><g fill="#ffde00"><circle cx="25" cy="10" r="1.4"/><circle cx="28.5" cy="14" r="1.4"/><circle cx="28.5" cy="19" r="1.4"/><circle cx="25" cy="23" r="1.4"/></g></svg>
+    <div><div class="lbl">30 ЗА ВЪЕЗД · 90 ИЗ 180</div><h1>Китай</h1></div>
+  </div>
+  <div class="card ring">
+    <svg viewBox="0 0 140 140" role="img" aria-label="Осталось дней"><circle cx="70" cy="70" r="60" fill="none" stroke="var(--sky)" stroke-width="10"/><circle id="arc" cx="70" cy="70" r="60" fill="none" stroke="var(--blue)" stroke-width="10" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="377" stroke-dashoffset="0"/><text x="70" y="74" text-anchor="middle" class="n" id="left">–</text><text x="70" y="96" text-anchor="middle" class="t">дней осталось</text></svg>
+    <div><h3 id="usedT">– из 90 использовано</h3><span class="badge" id="badge">✓ В пределах лимита</span><p id="stayT"></p></div>
+  </div>
+  <button id="quick" style="width:100%;margin-bottom:14px">Въезжаю сегодня</button>
+  <div class="card rows">
+    <div><span>Окно</span><b>90/180, скользящее</b></div>
+    <div><span>За один въезд</span><b>до 30 дней</b></div>
+    <div><span>Подсчёт</span><b>день въезда и выезда — полные</b></div>
+  </div>
+</section>
+
+<style>
+.gh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}.gh h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:4px}
+.grid i{aspect-ratio:1;border-radius:4px;background:var(--sky)}
+.grid i.c{background:var(--blue)}.grid i.p{background:var(--org)}.grid i.x{background:var(--bad)}
+.grid i.now{outline:2px solid var(--ink);outline-offset:-2px;background:transparent}.grid i.now.c{background:var(--blue)}.grid i.now.p{background:var(--org)}
+.leg{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:var(--mute)}
+.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+</style>
+<section id="v-grid" class="card">
+  <div class="gh"><h2>Последние 180 дней</h2><span class="note" id="gRange"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="leg"><span style="--c:var(--blue)">Учтено</span><span style="--c:var(--org)">Планируется</span><span style="--c:var(--bad)">Сверх лимита</span><span style="--c:var(--sky)">Нет</span></div>
+</section>
+
+<section id="v-ret" class="card">
+  <h2>Когда дни вернутся</h2>
+  <div class="rows" id="ret"></div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0 12px}
+.res div{background:var(--bg);border-radius:14px;padding:10px}
+.res b{display:block;font-size:20px;font-weight:800;line-height:1.2}
+.res span{font-size:12px;color:var(--mute)}
+.res .hi{background:var(--blue);color:#fff}.res .hi span{color:#dbe6fb}
+#msg{margin:0 0 14px}
+.btns{display:flex;gap:10px}.btns button{flex:1}
+</style>
+<section id="v-add" hidden>
+  <div class="head"><div><div class="lbl">ПЛАНИРОВЩИК</div><h1 id="addT">Новая поездка</h1></div></div>
+  <div class="card">
+    <div class="two">
+      <label>Въезд<input type="date" id="eIn"></label>
+      <label>Выезд<input type="date" id="eOut"></label>
+    </div>
+    <div class="res">
+      <div class="hi"><b id="maxOut">–</b><span id="maxLbl">крайний выезд</span></div>
+      <div><b id="stay">–</b><span id="stayLbl">дней можно</span></div>
+      <div><b id="after">–</b><span id="afterLbl">останется из 90</span></div>
+    </div>
+    <p id="msg"><span class="note">Введите дату въезда — крайняя дата выезда посчитается сама. Добавьте выезд, чтобы увидеть остаток.</span></p>
+    <div class="btns"><button id="save" disabled>Сохранить</button><button class="ghost" id="clear">Очистить</button></div>
+  </div>
+  <p class="note">Сетку с этой поездкой (оранжевым) видно на вкладке «Главная». После сохранения во вкладке «Поездки» можно добавить напоминание о выезде в календарь.</p>
+</section>
+
+<style>
+.mon{font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--mute);margin:18px 4px 8px}
+.trip{display:flex;align-items:center;gap:12px;padding:14px 16px;margin:0}
+.trip+.trip{border-top:1px solid var(--line)}
+.trip .d{flex:1}.trip .d b{display:block;font-size:17px;font-weight:600}.trip .d span{font-size:14px;color:var(--mute)}
+.trip .n{text-align:end}.trip .n b{font-size:20px;font-weight:800}.trip .n span{font-size:14px;color:var(--mute)}
+.tb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.tb button,.tb a{min-height:34px;padding:0 10px;font-size:13px;border-radius:9px}
+.tb a{display:inline-flex;align-items:center;background:var(--sky);color:var(--blue);font-weight:700;text-decoration:none}
+.list{padding:0;overflow:hidden}
+</style>
+<section id="v-trips" hidden>
+  <div class="head"><div><div class="lbl" id="tCount">0 ПОЕЗДОК</div><h1>Поездки</h1></div></div>
+  <div id="trips"></div>
+  <p class="note" id="store" style="margin-top:14px">Поездки хранятся на этом телефоне, интернет не нужен.</p>
+</section>
+
+<p class="note" style="margin:6px 4px 20px">Правила безвиза Казахстан — КНР. Расчёт ориентировочный: перед поездкой сверяйтесь с посольством или погранслужбой.</p>
+</main>
+
+<style>
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(528px,calc(100% - 32px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:6px;box-shadow:0 10px 30px rgba(17,26,46,.15)}
+nav button{background:transparent;color:var(--mute);display:grid;place-items:center;gap:2px;font-size:12px;font-weight:600;min-height:56px;border-radius:20px;padding:4px}
+nav button[aria-current=page]{background:var(--sky);color:var(--blue)}
+nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<nav aria-label="Разделы">
+  <button data-v="home" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Главная</button>
+  <button data-v="add"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Добавить</button>
+  <button data-v="trips"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Поездки</button>
+</nav>
+
+<script>
+{
+const DAY=864e5,W=180,LIM=90,ONE=30;
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const MONN=['ЯНВАРЬ','ФЕВРАЛЬ','МАРТ','АПРЕЛЬ','МАЙ','ИЮНЬ','ИЮЛЬ','АВГУСТ','СЕНТЯБРЬ','ОКТЯБРЬ','НОЯБРЬ','ДЕКАБРЬ'];
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return Math.round(Date.UTC(y,m-1,d)/DAY)};
+const U=n=>new Date(n*DAY);
+const fd=n=>{const t=U(n);return t.getUTCDate()+' '+MON[t.getUTCMonth()]+' '+t.getUTCFullYear()};
+const fs=n=>{const t=U(n);return t.getUTCDate()+' '+MON[t.getUTCMonth()].slice(0,3)};
+const now=new Date(),TODAY=Math.round(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/DAY);
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const dw=n=>{const a=Math.abs(n)%100,b=a%10;return a>10&&a<20?'дней':b==1?'день':b>1&&b<5?'дня':'дней'};
+let trips=[],editId=null,col=null,planned=new Set();
+
+function daySet(skip){const s=new Set();for(const t of trips){if(t.id===skip)continue;for(let d=pd(t.in);d<=pd(t.out);d++)s.add(d)}return s}
+const count=(s,D)=>{let c=0;for(const d of s)if(d<=D&&d>D-W)c++;return c};
+function peak(s){let m=0;for(const d of s){const c=count(s,d);if(c>m)m=c}return m}
+function maxStay(base,e){const x=new Set(base);let n=0;for(let d=e;n<ONE;d++){if(x.has(d))break;x.add(d);if(peak(x)>LIM)break;n++}return n}
+
+function home(){
+  const all=daySet(null),used=count(all,TODAY),left=Math.max(0,LIM-used);
+  $('left').textContent=left;$('usedT').textContent=used+' из 90 использовано';
+  $('arc').setAttribute('stroke-dashoffset',String(377*(1-left/LIM)));
+  const over=used>LIM,b=$('badge');b.className='badge'+(over?' bad':'');b.textContent=over?'⚠ Превышение на '+(used-LIM)+' '+dw(used-LIM):'✓ В пределах лимита';
+  const cur=trips.find(t=>pd(t.in)<=TODAY&&pd(t.out)>=TODAY);
+  if(cur){const e=pd(cur.in),n=maxStay(daySet(cur.id),e);$('stayT').textContent='Вы в Китае. Можно остаться до '+fd(e+n-1)}
+  else{const n=maxStay(all,TODAY);$('stayT').textContent=n?'Если въехать сегодня — можно до '+fd(TODAY+n-1)+' ('+n+' '+dw(n)+')':'Сегодня въезд превысит лимит'}
+  // сетка
+  const end=planned.size?Math.max(TODAY,...planned):TODAY,base=daySet(editId),comb=new Set([...base,...planned]);
+  $('gRange').textContent=fs(end-W+1)+' – '+fs(end);
+  let h='',run=new Set();
+  for(let i=0;i<W;i++){const d=end-W+1+i;let c='';if(comb.has(d)){run.add(d);c=planned.has(d)?'p':'c';if(count(comb,d)>LIM&&planned.has(d))c='x'}h+=`<i class="${c}${d===TODAY?' now':''}" title="${fd(d)}"></i>`}
+  $('grid').innerHTML=h;
+  const rows=[];let prev=left;for(let d=TODAY+1;d<=TODAY+W&&rows.length<6;d++){const l=LIM-count(all,d);if(l>prev)rows.push([d,l]);prev=l}
+  $('ret').innerHTML=rows.length?rows.map(([d,l])=>`<div><span>${fd(d)}</span><b>${l} ${dw(l)}</b></div>`).join(''):'<div><span>Доступны все 90 дней</span><b>✓</b></div>';
+}
+
+function plan(){
+  const vin=$('eIn').value,vout=$('eOut').value,base=daySet(editId);planned=new Set();
+  let msg='',ok=false;
+  const set=(a,b,c,la,lb,lc)=>{$('maxOut').textContent=a;$('stay').textContent=b;$('after').textContent=c;$('maxLbl').textContent=la;$('stayLbl').textContent=lb;$('afterLbl').textContent=lc};
+  if(!vin){set('–','–','–','крайний выезд','дней можно','останется из 90');msg='<span class="note">Введите дату въезда — крайняя дата выезда посчитается сама. Добавьте выезд, чтобы увидеть остаток.</span>'}
+  else{
+    const e=pd(vin),n=maxStay(base,e),mx=n?fs(e+n-1):'нельзя';
+    if(!vout){for(let d=e;d<e+n;d++)planned.add(d);const all=new Set([...base,...planned]);
+      set(mx,n,n?LIM-count(all,e+n-1):'–','крайний выезд','дней можно','останется, если выехать в крайний день');
+      msg=n?`<span class="badge">Можно до ${fd(e+n-1)}</span>`:`<span class="badge bad">⚠ Въезд в эту дату превысит лимит</span>`}
+    else{const o=pd(vout);
+      if(o<e){set(mx,'–','–','крайний выезд','дней','останется из 90');msg='<span class="badge bad">Выезд раньше въезда</span>'}
+      else{const len=o-e+1;for(let d=e;d<=o;d++)planned.add(d);
+        const all=new Set([...base,...planned]),pk=peak(all);let ov=false;for(const d of planned)if(base.has(d))ov=true;
+        set(mx,len,Math.max(0,LIM-count(all,o)),'крайний выезд',len<=n?`дней в поездке · ещё ${n-len}`:'дней в поездке','останется из 90 после выезда');
+        if(ov)msg='<span class="badge bad">Пересекается с другой поездкой</span>';
+        else if(len>ONE)msg=`<span class="badge bad">⚠ Больше 30 дней — выезд до ${fd(e+n-1)}</span>`;
+        else if(pk>LIM)msg=`<span class="badge bad">⚠ Сверх 90/180 на ${pk-LIM} ${dw(pk-LIM)} — выезд до ${n?fd(e+n-1):'—'}</span>`;
+        else{msg='<span class="badge">✓ В пределах лимита</span>';ok=true}}}
+  }
+  $('msg').innerHTML=msg;$('save').disabled=!ok;$('addT').textContent=editId?'Изменить поездку':'Новая поездка';
+}
+
+function list(){
+  const s=[...trips].sort((a,b)=>b.in.localeCompare(a.in));
+  $('tCount').textContent=s.length+' '+(s.length%10==1&&s.length%100!=11?'ПОЕЗДКА':[2,3,4].includes(s.length%10)&&![12,13,14].includes(s.length%100)?'ПОЕЗДКИ':'ПОЕЗДОК');
+  if(!s.length){$('trips').innerHTML='<div class="card note">Поездок пока нет. Нажмите «Добавить» внизу.</div>';return}
+  let h='',key='';
+  for(const t of s){const a=pd(t.in),b=pd(t.out),k=t.in.slice(0,7),n=b-a+1;
+    if(k!==key){if(key)h+='</div>';key=k;h+=`<div class="mon">${MONN[U(a).getUTCMonth()]} ${U(a).getUTCFullYear()}</div><div class="card list">`}
+    const cal=b>=TODAY?`<a class="cal" href="${gcal(t)}" target="_blank" rel="noopener">📅 Google Календарь</a>${dl?`<button class="ghost" data-i="${esc(t.id)}">📅 iPhone / .ics</button>`:''}`:'';
+    h+=`<div class="trip"><div class="d"><b>${fs(a)} – ${fs(b)}</b><span>Китай${b>TODAY&&a>TODAY?' · планируется':a<=TODAY&&b>=TODAY?' · сейчас':''}</span><div class="tb"><button class="ghost" data-e="${esc(t.id)}">Изменить</button><button class="ghost" data-d="${esc(t.id)}">Удалить</button>${cal}</div></div><div class="n"><b>${n}</b> <span>${dw(n)}</span></div></div>`}
+  $('trips').innerHTML=h+'</div>';
+}
+function render(){plan();home();list()}
+let dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'text/calendar'}));a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}};
+const ymd=n=>U(n).toISOString().slice(0,10).replace(/-/g,'');
+const TXT=t=>({title:'Крайний день выезда из Китая',body:`Безвиз: поездка ${fd(pd(t.in))} – ${fd(pd(t.out))}. Выехать нужно не позже ${fd(pd(t.out))}.`});
+function gcal(t){const o=pd(t.out),x=TXT(t);return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.title)+'&dates='+ymd(o)+'/'+ymd(o+1)+'&details='+encodeURIComponent(x.body)}
+function ics(t){const o=pd(t.out),x=TXT(t),st=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const al=(tr,d)=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+d,'TRIGGER:'+tr,'END:VALARM'];
+  return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//china90//RU','BEGIN:VEVENT','UID:'+t.id+'-'+ymd(o)+'@china90','DTSTAMP:'+st,'DTSTART;VALUE=DATE:'+ymd(o),'DTEND;VALUE=DATE:'+ymd(o+1),'SUMMARY:'+x.title,'DESCRIPTION:'+x.body.replace(/,/g,'\\,'),
+    ...al('-P2DT15H','Через 3 дня крайний день выезда из Китая'),...al('-PT15H','Завтра крайний день выезда из Китая'),...al('PT9H','Сегодня крайний день выезда из Китая'),'END:VEVENT','END:VCALENDAR'].join('\r\n')}
+
+function view(v){for(const x of['home','add','trips'])document.querySelectorAll('nav button').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  const hm=v==='home';$('v-home').hidden=!hm;$('v-grid').hidden=!hm&&v!=='add';$('v-ret').hidden=!hm;$('v-add').hidden=v!=='add';$('v-trips').hidden=v!=='trips';scrollTo(0,0)}
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)view(b.dataset.v)});
+
+const LS='china90';
+const lsSave=()=>{try{localStorage.setItem(LS,JSON.stringify(trips))}catch(e){}};
+async function put(t){lsSave()}
+async function del(id){lsSave()}
+function clearForm(){editId=null;$('eIn').value='';$('eOut').value='';render()}
+$('eIn').addEventListener('input',render);$('eOut').addEventListener('input',render);
+$('clear').onclick=clearForm;
+$('quick').onclick=()=>{editId=null;$('eIn').value=new Date(TODAY*DAY).toISOString().slice(0,10);$('eOut').value='';render();view('add')};
+$('save').onclick=async()=>{const t={id:editId||('t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),in:$('eIn').value,out:$('eOut').value};
+  trips=trips.filter(x=>x.id!==t.id).concat(t);clearForm();view('trips');
+  try{await put(t);$('store').textContent='Сохранено на этом телефоне.'}catch(err){$('store').textContent='Не удалось сохранить: '+err.message}};
+$('trips').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i){const t=trips.find(x=>x.id===b.dataset.i);try{await dl.save({filename:'vyezd-iz-kitaya-'+t.out+'.ics',data:ics(t)});$('store').textContent='Файл сохранён — откройте его, чтобы добавить событие в календарь.'}catch(err){if(err?.code!=='declined')$('store').textContent='Не удалось скачать файл: '+(err?.message||err)}return}
+  if(b.dataset.e){const t=trips.find(x=>x.id===b.dataset.e);editId=t.id;$('eIn').value=t.in;$('eOut').value=t.out;render();view('add')}
+  if(b.dataset.d){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Точно?';setTimeout(()=>{b.dataset.c='';b.textContent='Удалить'},3000);return}
+    const id=b.dataset.d;trips=trips.filter(x=>x.id!==id);if(editId===id)editId=null;render();try{await del(id)}catch(err){$('store').textContent='Не удалось удалить: '+err.message}}});
+
+try{trips=JSON.parse(localStorage.getItem(LS)||'[]').filter(t=>t.in&&t.out)}catch(e){}
+render();
+
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
